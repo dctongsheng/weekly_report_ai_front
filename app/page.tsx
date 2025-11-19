@@ -36,9 +36,9 @@ export default function Home() {
         </div>
 
         {/* 主要内容区域 */}
-        <div className="grid gap-8 lg:grid-cols-3">
-          {/* 左侧：模板管理和周报输入 */}
-          <div className="lg:col-span-2 space-y-8">
+        <div className="space-y-8">
+          {/* 模板管理和周报输入 */}
+          <div className="grid gap-8 lg:grid-cols-2">
             {/* 模板管理 */}
             <div className="neobrut-border neobrut-shadow bg-white p-6" style={{ background: 'var(--card)' }}>
               <TemplateManager
@@ -57,15 +57,13 @@ export default function Home() {
             </div>
           </div>
 
-          {/* 右侧：AI汇总 */}
-          <div className="lg:col-span-1">
-            <div className="neobrut-border neobrut-shadow bg-white p-6 sticky top-8" style={{ background: 'var(--card)' }}>
-              <AISummary
-                selectedTemplate={selectedTemplate}
-                reports={reports}
-                onGenerateSummary={handleGenerateSummary}
-              />
-            </div>
+          {/* AI汇总 - 底部全宽 */}
+          <div className="neobrut-border neobrut-shadow bg-white p-6" style={{ background: 'var(--card)' }}>
+            <AISummary
+              selectedTemplate={selectedTemplate}
+              reports={reports}
+              onGenerateSummary={handleGenerateSummary}
+            />
           </div>
         </div>
 
